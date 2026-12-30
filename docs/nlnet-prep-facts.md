@@ -7,12 +7,15 @@
 
 ## 1. Target Program & Deadlines
 
-- **Primary Program:** NLnet Foundation — Open Internet Stack (OIS) / Restack (`https://nlnet.nl/propose/`)
+- **Primary Program:** NLnet Foundation — **Restack Fund** (`call=Restack_Fund` at `https://nlnet.nl/propose/`)
+- **Repository URL:** `https://github.com/virusxd521/a11y-bbc`
 - **Award Band:** EUR 5,000 – EUR 50,000 initial solo R&D grant (up to EUR 150,000 follow-up)
 - **Deadlines (12:00 CET, rolling odd months):**
+  - Immediate cycle: **January 3, 2027**
   - Track A target: **March 3, 2027**
   - Track B target: **May 3, 2027**
   - Next rolling cycle: **July 3, 2027**
+- **Submission Security Token:** Send a short email to `token-request@nlnet.nl` before submitting the form.
 - **Applicant Profile:** Solo EU developer (Czech Republic), unaffiliated individual eligible (no legal entity required)
 - **License Commitment:** 100% permissive FLOSS — MIT (`A11y-BBC` core, CLI, benchmarks, witnesses); zero GPL dependencies
 
@@ -115,20 +118,32 @@
 
 ---
 
-## 6. NLnet OIS Form Field Prompts (Write in Your Own Voice)
+## 6. Exact Live `https://nlnet.nl/propose/` Form Fields (Write 100% in Your Own Voice)
 
-- **Project Name & Short Abstract (~100 words):**
-  - State the gap: static checkers see one frozen DOM; interactive keyboard/modal/occlusion bugs break real sites under EAA/WAD/ADA.
-  - State the method: bounded symbolic state-space exploration over Chromium CDP + finite-trace Safety-$\text{LTL}_f$ + Tarjan SCC + 9-point hit-testing + replay-verified Playwright/EARL outputs.
-  - Link directly to working open-source prototype repo + reproducible `npm run benchmark` numbers.
-- **Technical Challenge & Why Existing Tools Fail:**
-  - Contrast static DOM linters (`axe-core`: 0/5 on dynamic APG suite despite 15–24 passing rules/page), overlays (FTC enforcement), and non-deterministic cloud LLM browser agents (hallucinations + per-page API cost).
-  - Explain how 4-class collection quotienting solves the 100-item combobox state-explosion trap (7 states vs 104 concrete states).
-- **Ecosystem Fit & Prior Art:**
-  - Explicitly distinguish from Igalia's browser-level WPT AAM work (complementary application-behavior layer above browsers).
-  - Name target Day-91 users: Czech DIA (`designsystem.gov.cz`), headless UI libraries (`Radix UI`, `Ariakit`, `React Aria`), W3C ARIA-AT contributors.
-- **Openness, Sustainability & Ethics:**
-  - Confirm MIT license, zero proprietary APIs, `$0` marginal CI cost, read-only crawl policy, and mandatory `earl:cantTell` + `partialScopeVerificationOnly: true` to prevent compliance washing.
-- **Requested Amount & Personal Track Record:**
-  - Pick Track A (EUR 25k) or Track B (EUR 40k) based on submission date and realistic personal hours/week.
-  - Summarize your own hands-on engineering background in frontend, accessibility, and systems tooling in plain first-person language.
+1. **`Which of our funds are you applying for?` (`call`):** Select **`Restack Fund`** (`Restack_Fund`).
+2. **`Proposal title` (`project`):** e.g., `A11y-BBC: Deterministic Bounded Model Checking for Interactive Web Accessibility`
+3. **`Project website(s) / repositories` (`website`):** `https://github.com/virusxd521/a11y-bbc`
+4. **`Summary` (`abstract`, max 1,000 chars):**
+   - Gap: static checkers inspect one frozen DOM; interactive keyboard/modal/occlusion bugs break real sites under EAA/WAD/ADA.
+   - Method: bounded symbolic BFS over Chromium CDP + finite-trace Safety-$\text{LTL}_f$ + Tarjan SCC + 9-point hit-testing + replay-verified Playwright/EARL outputs.
+   - Proof: link `virusxd521/a11y-bbc` (5/5 APG bugs vs 0/5 `axe-core`, 0/3 FP, plus live `commission.europa.eu` WCAG 2.4.3 catch).
+5. **`How much money do you request?` (`amount`):** `25000` (Track A, or `15000`–`25000` for lean core) or `40000` (Track B).
+6. **`Budget breakdown, tasks, effort, hourly/daily rate, expenses` (`use`):**
+   - Use the 5 milestones in Section 5 above, state your realistic solo engineering daily/hourly rate in EUR, and list non-labor expenses cleanly (blind AT user testing + Windows/NVDA CI compute).
+7. **`Compare with other relevant efforts` (`comparison`, max 4,000 chars):**
+   - Static linters (`axe-core`: 0/5 on dynamic APG suite despite 15–24 passing rules/page; 0 violations on `commission.europa.eu` where `A11y-BBC` caught modal focus-return failure).
+   - Overlays (discredited, FTC enforcement) and non-deterministic cloud LLM agents (per-page API cost + unverified hallucinations).
+   - Explicitly distinguish from Igalia's browser-level WPT AAM work (complementary application-layer verifier above browsers).
+8. **`What technical challenges do you expect?` (`challenges`, max 4,000 chars):**
+   - State-space explosion on large lists -> solved via 4-class collection quotienting (100 options -> 7 states, 14.86x compression).
+   - Real-world SPA hydration drift & JS `setInterval` animations -> solved via consistent `load`/`networkidle` warm-up + 500ms replay persistence checks (proved on `dia.gov.cz` & `w3.org`).
+   - Cross-origin `<iframe>` cookie banners, `AXTree` vs real NVDA/VoiceOver parity, and anti-compliance-washing (`earl:cantTell` + `partialScopeVerificationOnly: true`).
+9. **`Ecosystem & engaging relevant actors` (`ecosystem`, max 2,000 chars):**
+   - Czech DIA (`designsystem.gov.cz`), European Commission WebTools/ECL, headless UI libraries (`Radix UI`, `Ariakit`, `React Aria`), W3C ARIA-AT community group.
+10. **`What makes you the right person(s)?` (`experience`, max 2,000 chars):**
+    - Write honestly in first person about your engineering and accessibility experience.
+11. **`Other funding sources` (`otherfunding`, max 1,000 chars):** None (self-funded open-source spike).
+12. **`AI disclosure` (`used_ai`, `codebase_used_ai`, `codebase_ai_clarification`):**
+    - Write the proposal prose **100% yourself** (`used_ai = No`).
+    - Be **100% transparent** on `codebase_used_ai`: state honestly in `codebase_ai_clarification` (max 1,000 chars) that you used an AI coding assistant during initial prototype scaffolding while reviewing, verifying, and deterministically testing every module with Playwright/TypeScript, and that the tool itself runs deterministic CDP/formal checks at `$0` API cost (with any local open-weights VLM strictly opt-in and replay-gated).
+13. **`Security token` (`token`):** Paste the token emailed back from `token-request@nlnet.nl`.

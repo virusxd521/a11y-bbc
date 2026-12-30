@@ -6,7 +6,8 @@ Every defect listed below was discovered automatically by `A11y-BBC` (read-only 
 
 ## 1. European Commission (`commission.europa.eu`) — WCAG 2.4.3 Modal Focus Return
 
-- **Target:** European Commission WebTools / Europa Component Library (`ECL`) accessibility feedback channel (`https://commission.europa.eu/accessibility-statement_en` or WebTools feedback team)
+- **Target:** European Commission WebTools / Europa Component Library (`ECL`) accessibility contact form (`https://commission.europa.eu/about/contact_en`, linked from `https://commission.europa.eu/accessibility-statement_en` — confirmed NOT listed in their published Known Issues)
+- **Repository:** `https://github.com/virusxd521/a11y-bbc`
 - **URL:** `https://commission.europa.eu/index_en`
 - **WCAG Criterion:** WCAG 2.1 / 2.2 SC `2.4.3` Focus Order (Level A) & WAI-ARIA APG Modal Dialog Pattern
 - **Static Linter Blind Spot:** `@axe-core/playwright` (strict WCAG 2.0–2.2 A/AA) reported **0 violations** (30 passing rules) on initial load of this page.
@@ -35,14 +36,18 @@ The modal dialog closes, and keyboard focus jumps to the top-of-page search inpu
 When a modal dialog is dismissed via `Escape`, keyboard focus should return to the element that invoked the dialog (the **"Share feedback"** button).
 
 **Automated Reproducer:**
-A standalone Playwright test reproducing this 3-keystroke sequence is available in `artifacts/live-witnesses/eu-commission-portal.a11y-bbc.spec.ts` (`npx playwright test artifacts/live-witnesses/eu-commission-portal.a11y-bbc.spec.ts`).
+A standalone Playwright test reproducing this 3-keystroke sequence is available at `https://github.com/virusxd521/a11y-bbc/blob/main/artifacts/live-witnesses/eu-commission-portal.a11y-bbc.spec.ts` (`npx playwright test artifacts/live-witnesses/eu-commission-portal.a11y-bbc.spec.ts`).
 
 Best regards,
 Daniel Benisti
+https://github.com/virusxd521/a11y-bbc
 
 ---
 
 ## 2. Czech Digital & Information Agency (DIA) — `designsystem.gov.cz` Pilot Interest Note
+
+- **Recipient Email:** `design@dia.gov.cz` (verified from `https://designsystem.gov.cz/`)
+- **Repository:** `https://github.com/virusxd521/a11y-bbc`
 
 *Context:* Our bounded read-only scans of `https://designsystem.gov.cz/komponenty/dialog`, `https://www.dia.gov.cz/cs`, and `https://portal.gov.cz/` recorded **0 replay-verified keyboard-trap, modal-focus, or persistent occlusion failures** within the initial bounded exploration window (while `axe-core` flagged static markup items such as `button-name`, `label-content-name-mismatch`, and `select-name`). Rather than reporting a non-existent dynamic bug, this short note proposes a zero-cost Playwright CI pilot for the Czech eGov component library.
 
