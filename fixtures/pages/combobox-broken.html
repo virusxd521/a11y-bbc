@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Municipality Combobox — Broken ActiveDescendant &amp; Sticky Header Occlusion</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      z-index: 1000;
+      background-color: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+    }
+    .site-header-inner {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .portal-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #93c5fd;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 96px 24px 64px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      color: #0f172a;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #334155;
+    }
+    .controls-row {
+      margin: 16px 0;
+    }
+    .combobox-card {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    .combobox-field {
+      position: relative;
+      max-width: 440px;
+    }
+    .combobox-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .combobox-field input {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border: 2px solid #334155;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    .city-listbox {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 4px 0;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 2px solid #334155;
+      border-radius: 6px;
+      background-color: #ffffff;
+      position: relative;
+    }
+    .city-listbox[hidden] {
+      display: none;
+    }
+    .city-listbox [role="option"] {
+      padding: 8px 12px;
+      cursor: pointer;
+      color: #0f172a;
+      background-color: #ffffff;
+    }
+    .city-listbox [role="option"].active,
+    .city-listbox [role="option"][aria-selected="true"] {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: 2px solid #1d4ed8;
+    }
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 2px solid #334155;
+    }
+    .summary {
+      margin-top: 14px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .directory-notes {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #cbd5e1;
+      min-height: 1200px;
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <div class="site-header-inner">
+      <span class="brand-title">Czech Municipal Registry Portal</span>
+      <span class="portal-badge">Public Permit Service</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>Municipality Permit Directory</h1>
+    <p>Choose one of 100 Czech municipalities to review local building permit office hours.</p>
+
+    <div class="controls-row">
+      <button id="before-widget" type="button" class="btn-secondary">Reset selection</button>
+    </div>
+
+    <section class="combobox-card" aria-labelledby="picker-heading">
+      <h2 id="picker-heading">Choose Municipality</h2>
+      <div class="combobox-field">
+        <label for="city-combobox">Municipality (100 options)</label>
+        <input
+          id="city-combobox"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="city-listbox"
+          autocomplete="off"
+        >
+        <ul id="city-listbox" role="listbox" aria-label="Municipalities" class="city-listbox" hidden>
+          <li role="option" id="opt-0" aria-selected="false">Praha</li>
+          <li role="option" id="opt-1" aria-selected="false">Brno</li>
+          <li role="option" id="opt-2" aria-selected="false">Ostrava</li>
+          <li role="option" id="opt-3" aria-selected="false">Plzen</li>
+          <li role="option" id="opt-4" aria-selected="false">Liberec</li>
+          <li role="option" id="opt-5" aria-selected="false">Olomouc</li>
+          <li role="option" id="opt-6" aria-selected="false">Ceske Budejovice</li>
+          <li role="option" id="opt-7" aria-selected="false">Hradec Kralove</li>
+          <li role="option" id="opt-8" aria-selected="false">Usti nad Labem</li>
+          <li role="option" id="opt-9" aria-selected="false">Pardubice</li>
+          <li role="option" id="opt-10" aria-selected="false">Zlin</li>
+          <li role="option" id="opt-11" aria-selected="false">Havirov</li>
+          <li role="option" id="opt-12" aria-selected="false">Kladno</li>
+          <li role="option" id="opt-13" aria-selected="false">Most</li>
+          <li role="option" id="opt-14" aria-selected="false">Opava</li>
+          <li role="option" id="opt-15" aria-selected="false">Frydek-Mistek</li>
+          <li role="option" id="opt-16" aria-selected="false">Jihlava</li>
+          <li role="option" id="opt-17" aria-selected="false">Teplice</li>
+          <li role="option" id="opt-18" aria-selected="false">Karvina</li>
+          <li role="option" id="opt-19" aria-selected="false">Karlovy Vary</li>
+          <li role="option" id="opt-20" aria-selected="false">Chomutov</li>
+          <li role="option" id="opt-21" aria-selected="false">Decin</li>
+          <li role="option" id="opt-22" aria-selected="false">Mlada Boleslav</li>
+          <li role="option" id="opt-23" aria-selected="false">Jablonec nad Nisou</li>
+          <li role="option" id="opt-24" aria-selected="false">Prostejov</li>
+          <li role="option" id="opt-25" aria-selected="false">Prerov</li>
+          <li role="option" id="opt-26" aria-selected="false">Ceska Lipa</li>
+          <li role="option" id="opt-27" aria-selected="false">Trebic</li>
+          <li role="option" id="opt-28" aria-selected="false">Tabor</li>
+          <li role="option" id="opt-29" aria-selected="false">Trinec</li>
+          <li role="option" id="opt-30" aria-selected="false">Znojmo</li>
+          <li role="option" id="opt-31" aria-selected="false">Kolin</li>
+          <li role="option" id="opt-32" aria-selected="false">Pribram</li>
+          <li role="option" id="opt-33" aria-selected="false">Cheb</li>
+          <li role="option" id="opt-34" aria-selected="false">Pisek</li>
+          <li role="option" id="opt-35" aria-selected="false">Trutnov</li>
+          <li role="option" id="opt-36" aria-selected="false">Kromeriz</li>
+          <li role="option" id="opt-37" aria-selected="false">Orlova</li>
+          <li role="option" id="opt-38" aria-selected="false">Vsetin</li>
+          <li role="option" id="opt-39" aria-selected="false">Sumperk</li>
+          <li role="option" id="opt-40" aria-selected="false">Uherske Hradiste</li>
+          <li role="option" id="opt-41" aria-selected="false">Breclav</li>
+          <li role="option" id="opt-42" aria-selected="false">Hodonin</li>
+          <li role="option" id="opt-43" aria-selected="false">Cesky Tesin</li>
+          <li role="option" id="opt-44" aria-selected="false">Litvinov</li>
+          <li role="option" id="opt-45" aria-selected="false">Litomerice</li>
+          <li role="option" id="opt-46" aria-selected="false">Novy Jicin</li>
+          <li role="option" id="opt-47" aria-selected="false">Krnov</li>
+          <li role="option" id="opt-48" aria-selected="false">Chrudim</li>
+          <li role="option" id="opt-49" aria-selected="false">Sokolov</li>
+          <li role="option" id="opt-50" aria-selected="false">Strakonice</li>
+          <li role="option" id="opt-51" aria-selected="false">Havlickuv Brod</li>
+          <li role="option" id="opt-52" aria-selected="false">Valasske Mezirici</li>
+          <li role="option" id="opt-53" aria-selected="false">Klatovy</li>
+          <li role="option" id="opt-54" aria-selected="false">Koprivnice</li>
+          <li role="option" id="opt-55" aria-selected="false">Jindrichuv Hradec</li>
+          <li role="option" id="opt-56" aria-selected="false">Zdar nad Sazavou</li>
+          <li role="option" id="opt-57" aria-selected="false">Bohumin</li>
+          <li role="option" id="opt-58" aria-selected="false">Vyskov</li>
+          <li role="option" id="opt-59" aria-selected="false">Kutna Hora</li>
+          <li role="option" id="opt-60" aria-selected="false">Blansko</li>
+          <li role="option" id="opt-61" aria-selected="false">Nachod</li>
+          <li role="option" id="opt-62" aria-selected="false">Beroun</li>
+          <li role="option" id="opt-63" aria-selected="false">Melnik</li>
+          <li role="option" id="opt-64" aria-selected="false">Jirkov</li>
+          <li role="option" id="opt-65" aria-selected="false">Zatec</li>
+          <li role="option" id="opt-66" aria-selected="false">Kralupy nad Vltavou</li>
+          <li role="option" id="opt-67" aria-selected="false">Kadan</li>
+          <li role="option" id="opt-68" aria-selected="false">Louny</li>
+          <li role="option" id="opt-69" aria-selected="false">Hranice</li>
+          <li role="option" id="opt-70" aria-selected="false">Otrokovice</li>
+          <li role="option" id="opt-71" aria-selected="false">Benesov</li>
+          <li role="option" id="opt-72" aria-selected="false">Slany</li>
+          <li role="option" id="opt-73" aria-selected="false">Svitavy</li>
+          <li role="option" id="opt-74" aria-selected="false">Uhersky Brod</li>
+          <li role="option" id="opt-75" aria-selected="false">Roznov pod Radhostem</li>
+          <li role="option" id="opt-76" aria-selected="false">Jicin</li>
+          <li role="option" id="opt-77" aria-selected="false">Pelhrimov</li>
+          <li role="option" id="opt-78" aria-selected="false">Bruntal</li>
+          <li role="option" id="opt-79" aria-selected="false">Ostrov</li>
+          <li role="option" id="opt-80" aria-selected="false">Nymburk</li>
+          <li role="option" id="opt-81" aria-selected="false">Rakovnik</li>
+          <li role="option" id="opt-82" aria-selected="false">Dvur Kralove nad Labem</li>
+          <li role="option" id="opt-83" aria-selected="false">Ceska Trebova</li>
+          <li role="option" id="opt-84" aria-selected="false">Varnsdorf</li>
+          <li role="option" id="opt-85" aria-selected="false">Bilina</li>
+          <li role="option" id="opt-86" aria-selected="false">Turnov</li>
+          <li role="option" id="opt-87" aria-selected="false">Rokycany</li>
+          <li role="option" id="opt-88" aria-selected="false">Podebrady</li>
+          <li role="option" id="opt-89" aria-selected="false">Usti nad Orlici</li>
+          <li role="option" id="opt-90" aria-selected="false">Zabreh</li>
+          <li role="option" id="opt-91" aria-selected="false">Sternberk</li>
+          <li role="option" id="opt-92" aria-selected="false">Klasterec nad Ohri</li>
+          <li role="option" id="opt-93" aria-selected="false">Chodov</li>
+          <li role="option" id="opt-94" aria-selected="false">As</li>
+          <li role="option" id="opt-95" aria-selected="false">Tachov</li>
+          <li role="option" id="opt-96" aria-selected="false">Cesky Krumlov</li>
+          <li role="option" id="opt-97" aria-selected="false">Marianske Lazne</li>
+          <li role="option" id="opt-98" aria-selected="false">Vrchlabi</li>
+          <li role="option" id="opt-99" aria-selected="false">Boskovice</li>
+        </ul>
+      </div>
+      <p id="selected-summary" class="summary">Selected municipality: None</p>
+    </section>
+
+    <div class="controls-row">
+      <button id="after-widget" type="button" class="btn-primary">Continue to permit details</button>
+    </div>
+
+    <section class="directory-notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Regional Registry Information</h2>
+      <p>Municipal permit offices publish weekly consultation schedules and online filing deadlines under EU Web Accessibility Directive obligations.</p>
+      <p>All 100 participating municipalities accept digital submissions using standard citizen identity credentials.</p>
+    </section>
+  </main>
+
+  <script>
+    const beforeWidget = document.getElementById('before-widget');
+    const combobox = document.getElementById('city-combobox');
+    const listbox = document.getElementById('city-listbox');
+    const options = Array.from(listbox.querySelectorAll('[role="option"]'));
+    const summary = document.getElementById('selected-summary');
+    const afterWidget = document.getElementById('after-widget');
+
+    let isOpen = false;
+    let activeIndex = -1;
+
+    function scrollOptionIntoListbox(optionEl) {
+      const optTop = optionEl.offsetTop;
+      const optBottom = optTop + optionEl.offsetHeight;
+      if (optTop < listbox.scrollTop) {
+        listbox.scrollTop = optTop;
+      } else if (optBottom > listbox.scrollTop + listbox.clientHeight) {
+        listbox.scrollTop = optBottom - listbox.clientHeight;
+      }
+    }
+
+    function applyActiveOptionBroken(index) {
+      activeIndex = index;
+      options.forEach((opt) => {
+        opt.setAttribute('aria-selected', 'false');
+        opt.classList.remove('active');
+      });
+
+      // Intentional bug (WCAG 4.1.2): after initial open (opt-0), stepping to index 1
+      // assigns aria-activedescendant to a detached/dangling option ID ("opt-ghost"),
+      // simulating a virtualized-list stale ID defect.
+      if (index === 1) {
+        combobox.setAttribute('aria-activedescendant', 'opt-ghost');
+        return;
+      }
+
+      const target = options[index];
+      if (!target) return;
+      target.setAttribute('aria-selected', 'true');
+      target.classList.add('active');
+      combobox.setAttribute('aria-activedescendant', target.id);
+      scrollOptionIntoListbox(target);
+    }
+
+    function openListbox(startIndex) {
+      isOpen = true;
+      listbox.hidden = false;
+      combobox.setAttribute('aria-expanded', 'true');
+      applyActiveOptionBroken(startIndex);
+    }
+
+    function closeListbox() {
+      isOpen = false;
+      activeIndex = -1;
+      listbox.hidden = true;
+      combobox.setAttribute('aria-expanded', 'false');
+      combobox.removeAttribute('aria-activedescendant');
+      options.forEach((opt) => {
+        opt.setAttribute('aria-selected', 'false');
+        opt.classList.remove('active');
+      });
+    }
+
+    beforeWidget.addEventListener('click', () => {
+      combobox.value = '';
+      summary.textContent = 'Selected municipality: None';
+      closeListbox();
+    });
+
+    // Intentional bug (WCAG 2.4.11): scrolls focused action button to viewport top (y=0)
+    // without scroll-margin-top / scroll-padding-top, placing it 100% underneath the
+    // opaque 72px fixed header (#site-header, z-index: 1000).
+    afterWidget.addEventListener('focus', () => {
+      afterWidget.scrollIntoView({ block: 'start' });
+    });
+
+    combobox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (!isOpen) {
+          openListbox(0);
+        } else {
+          applyActiveOptionBroken(Math.min(activeIndex + 1, options.length - 1));
+        }
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!isOpen) {
+          openListbox(options.length - 1);
+        } else {
+          applyActiveOptionBroken(Math.max(activeIndex - 1, 0));
+        }
+      } else if (event.key === 'Home' && isOpen) {
+        event.preventDefault();
+        applyActiveOptionBroken(0);
+      } else if (event.key === 'End' && isOpen) {
+        event.preventDefault();
+        applyActiveOptionBroken(options.length - 1);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (!isOpen) {
+          openListbox(0);
+        } else {
+          const activeId = combobox.getAttribute('aria-activedescendant');
+          const chosen = activeId ? document.getElementById(activeId) : null;
+          if (chosen) {
+            combobox.value = chosen.textContent || '';
+            summary.textContent = 'Selected municipality: ' + combobox.value;
+          }
+          closeListbox();
+        }
+      } else if (event.key === 'Escape' && isOpen) {
+        event.preventDefault();
+        closeListbox();
+      } else if (event.key === 'Tab' && isOpen) {
+        closeListbox();
+      }
+    });
+
+    combobox.addEventListener('blur', () => {
+      if (isOpen) {
+        closeListbox();
+      }
+    });
+  </script>
+</body>
+</html>

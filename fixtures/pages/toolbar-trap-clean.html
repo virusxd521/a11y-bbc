@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formatting Toolbar — Spec-Compliant Roving Tabindex</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      color: #0f172a;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: #0f172a;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #334155;
+    }
+    .controls-row {
+      margin: 16px 0;
+    }
+    .editor-card {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    .toolbar {
+      display: inline-flex;
+      gap: 8px;
+      padding: 8px;
+      background-color: #ffffff;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 2px solid #334155;
+    }
+    .btn-primary {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: 2px solid #1d4ed8;
+    }
+    .toolbar-btn {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 2px solid #475569;
+    }
+    .toolbar-btn[aria-pressed="true"] {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    .preview-box {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 16px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Document Formatting Editor</h1>
+    <p>Configure active text formatting styles before publishing your notice.</p>
+
+    <div class="controls-row">
+      <button id="before-widget" type="button" class="btn-secondary">Document settings</button>
+    </div>
+
+    <section class="editor-card" aria-labelledby="toolbar-heading">
+      <h2 id="toolbar-heading">Formatting Controls</h2>
+      <div id="format-toolbar" role="toolbar" aria-label="Text formatting" class="toolbar">
+        <button id="tb-bold" type="button" class="toolbar-btn" aria-pressed="false" tabindex="0">Bold</button>
+        <button id="tb-italic" type="button" class="toolbar-btn" aria-pressed="false" tabindex="-1">Italic</button>
+        <button id="tb-underline" type="button" class="toolbar-btn" aria-pressed="false" tabindex="-1">Underline</button>
+        <button id="tb-align" type="button" class="toolbar-btn" aria-pressed="false" tabindex="-1">Align</button>
+      </div>
+      <div id="preview-box" class="preview-box">
+        Public accessibility notices must remain keyboard navigable across all sections.
+      </div>
+    </section>
+
+    <div class="controls-row">
+      <button id="after-widget" type="button" class="btn-primary">Publish document</button>
+    </div>
+  </main>
+
+  <script>
+    const toolbar = document.getElementById('format-toolbar');
+    const buttons = Array.from(toolbar.querySelectorAll('button'));
+
+    function moveFocus(nextIndex) {
+      const normalized = (nextIndex + buttons.length) % buttons.length;
+      buttons.forEach((btn, idx) => {
+        btn.setAttribute('tabindex', idx === normalized ? '0' : '-1');
+      });
+      buttons[normalized].focus();
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pressed = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      });
+    });
+
+    // Spec-compliant W3C APG roving tabindex: ArrowLeft/ArrowRight/Home/End move inside;
+    // Tab and Shift+Tab are never prevented and exit cleanly to surrounding controls.
+    toolbar.addEventListener('keydown', (event) => {
+      const currentIndex = buttons.indexOf(document.activeElement);
+      if (currentIndex === -1) return;
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveFocus(currentIndex + 1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveFocus(currentIndex - 1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        moveFocus(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        moveFocus(buttons.length - 1);
+      }
+    });
+  </script>
+</body>
+</html>

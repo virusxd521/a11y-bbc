@@ -1,0 +1,245 @@
+{
+  "@context": {
+    "earl": "http://www.w3.org/ns/earl#",
+    "dct": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "wcag": "https://www.w3.org/TR/WCAG22/#",
+    "a11ybbc": "https://a11y-bbc.org/ns#"
+  },
+  "@type": "earl:EvaluationReport",
+  "dct:title": "A11y-BBC Verification Certificate: modal-broken",
+  "dct:date": "2026-12-30T13:33:50.762Z",
+  "partialScopeVerificationOnly": true,
+  "a11ybbc:partialScopeVerificationOnly": true,
+  "exploredBounds": {
+    "maxStates": 64,
+    "maxDepth": 12,
+    "maxTransitions": 250,
+    "exploredStates": 11,
+    "rawDistinctConcreteNodes": 7,
+    "collectionItemsAbstracted": 0,
+    "quotientCompressionRatio": 1,
+    "totalTransitions": 49,
+    "maxDepthReached": 7,
+    "budgetExhausted": false
+  },
+  "earl:Assertor": {
+    "@id": "#a11y-bbc-assertor",
+    "@type": [
+      "earl:Assertor",
+      "earl:Software"
+    ],
+    "doap:name": "A11y-BBC Deterministic Bounded Model Checker",
+    "doap:release": {
+      "@type": "doap:Version",
+      "doap:revision": "0.1.0-week1"
+    },
+    "dct:description": "Bounded symbolic keyboard/ARIA state-space verifier using Effective Focus, 4-class Collection Quotienting, 9-point CDP DOM.getNodeForLocation occlusion checks, Safety-LTL_f progression, and Tarjan SCC trap detection."
+  },
+  "earl:TestSubject": {
+    "@id": "#test-subject",
+    "@type": "earl:TestSubject",
+    "dct:identifier": "modal-broken",
+    "dct:source": "http://127.0.0.1:60474/modal-broken.html",
+    "dct:date": "2026-12-30T13:33:50.762Z"
+  },
+  "assertions": [
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:no-keyboard-trap",
+        "dct:identifier": "WCAG-2.1.2",
+        "dct:title": "No Keyboard Trap (WCAG 2.1.2 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#no-keyboard-trap"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:passed",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "No violation observed within bounded symbolic exploration (exploredStates=11/64, maxDepth=7/12, transitions=49/250)."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:focus-order",
+        "dct:identifier": "WCAG-2.4.3",
+        "dct:title": "Focus Order (Modal Containment) (WCAG 2.4.3 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#focus-order"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:failed",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "WCAG 2.4.3 Modal Focus Escape: while modal #profile-dialog remained open, keyboard focus escaped outside the modal to #open-modal-btn.",
+        "a11ybbc:violationCode": "WCAG_2_4_3_MODAL_FOCUS_ESCAPE",
+        "a11ybbc:replayVerified": true,
+        "a11ybbc:witnessTrace": [
+          "Tab",
+          "Tab",
+          "Enter",
+          "Shift+Tab"
+        ],
+        "a11ybbc:cdpEvidence": {
+          "ltlfFormula": "G(modalOpen -> focusInsideModal)",
+          "activeElementSelector": "#open-modal-btn",
+          "activeElementRole": "button",
+          "effectiveSelector": "#open-modal-btn",
+          "axRole": "button",
+          "predicates": {
+            "modalOpen": true,
+            "focusInsideModal": false,
+            "focusOnInvoker": true,
+            "hasActiveDescendant": false,
+            "activeDescendantValidInAXTree": true,
+            "hasFocusedInteractiveElement": true,
+            "focusFullyObscured": true
+          },
+          "modalSelector": "#profile-dialog",
+          "focusInsideModal": false
+        }
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:focus-order",
+        "dct:identifier": "WCAG-2.4.3",
+        "dct:title": "Focus Order (Modal Focus Return) (WCAG 2.4.3 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#focus-order"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:failed",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "WCAG 2.4.3 Modal Focus Return: after closing modal #profile-dialog, focus landed on body instead of returning to invoker #open-modal-btn.",
+        "a11ybbc:violationCode": "WCAG_2_4_3_MODAL_FOCUS_RETURN",
+        "a11ybbc:replayVerified": true,
+        "a11ybbc:witnessTrace": [
+          "Tab",
+          "Tab",
+          "Enter",
+          "Escape"
+        ],
+        "a11ybbc:cdpEvidence": {
+          "ltlfFormula": "G((modalOpen & X(!modalOpen)) -> X_w(focusOnInvoker))",
+          "activeElementSelector": "body",
+          "activeElementRole": "document",
+          "effectiveSelector": "body",
+          "axRole": "none",
+          "predicates": {
+            "modalOpen": false,
+            "focusInsideModal": false,
+            "focusOnInvoker": false,
+            "hasActiveDescendant": false,
+            "activeDescendantValidInAXTree": true,
+            "hasFocusedInteractiveElement": false,
+            "focusFullyObscured": false
+          },
+          "closedModalSelector": "#profile-dialog",
+          "expectedInvokerSelector": "#open-modal-btn",
+          "actualFocusSelector": "body"
+        }
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:name-role-value",
+        "dct:identifier": "WCAG-4.1.2",
+        "dct:title": "Name, Role, Value (ActiveDescendant AXTree Integrity) (WCAG 4.1.2 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#name-role-value"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:passed",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "No violation observed within bounded symbolic exploration (exploredStates=11/64, maxDepth=7/12, transitions=49/250)."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:focus-not-obscured-minimum",
+        "dct:identifier": "WCAG-2.4.11",
+        "dct:title": "Focus Not Obscured (Minimum) (WCAG 2.4.11 Level AA)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:passed",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "No violation observed within bounded symbolic exploration (exploredStates=11/64, maxDepth=7/12, transitions=49/250)."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:non-text-content",
+        "dct:identifier": "WCAG-1.1.1",
+        "dct:title": "Non-text Content (Alt-text semantic quality) (WCAG 1.1.1 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#non-text-content"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:cantTell",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "Evaluating whether text alternatives faithfully convey equivalent purpose and meaning requires human judgment and cannot be certified automatically."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:headings-and-labels",
+        "dct:identifier": "WCAG-2.4.6",
+        "dct:title": "Headings and Labels (Semantic clarity & descriptiveness) (WCAG 2.4.6 Level AA)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#headings-and-labels"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:cantTell",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "Judging whether headings and labels clearly describe their topic or purpose in domain context requires human evaluation."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:labels-or-instructions",
+        "dct:identifier": "WCAG-3.3.2",
+        "dct:title": "Labels or Instructions (Comprehension adequacy) (WCAG 3.3.2 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#labels-or-instructions"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:cantTell",
+        "dct:date": "2026-12-30T13:33:50.762Z",
+        "dct:description": "Determining whether user instructions are clear and sufficient for real users requires human/AT evaluation."
+      }
+    }
+  ]
+}

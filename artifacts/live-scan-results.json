@@ -1,0 +1,1141 @@
+{
+  "generatedAt": "2026-12-30T13:39:30.195Z",
+  "environment": {
+    "node": "v22.22.2",
+    "playwright": "1.66.1",
+    "axeCorePlaywright": "4.14.1"
+  },
+  "axeConfiguration": {
+    "strictWcagTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "bestPracticeTags": [
+      "best-practice"
+    ]
+  },
+  "bounds": {
+    "maxStates": 40,
+    "maxDepth": 16,
+    "maxTransitions": 160,
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "actionTimeoutMs": 15000
+  },
+  "targets": [
+    {
+      "target": {
+        "id": "w3c-apg-dialog",
+        "category": "w3c-apg-reference",
+        "label": "W3C APG Modal Dialog Example",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+        "notes": "Official W3C APG reference modal example (precision / low-FP check)."
+      },
+      "status": "scanned",
+      "httpStatus": 200,
+      "finalUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+      "axe": {
+        "mode": "initial",
+        "skipped": false,
+        "violations": [
+          {
+            "id": "frame-title",
+            "impact": "serious",
+            "description": "Ensure <iframe> and <frame> elements have an accessible name",
+            "help": "Frames must have an accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=playwright",
+            "tags": [
+              "cat.text-alternatives",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.i",
+              "TTv5",
+              "TT12.d",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "RGAAv4",
+              "RGAA-2.1.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "iframe"
+            ]
+          }
+        ],
+        "violationCount": 1,
+        "passesCount": 32,
+        "incompleteCount": 0,
+        "bestPracticeViolations": [
+          {
+            "id": "landmark-no-duplicate-contentinfo",
+            "impact": "moderate",
+            "description": "Ensure the document has at most one contentinfo landmark",
+            "help": "Document should not have more than one contentinfo landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-contentinfo?application=playwright",
+            "tags": [
+              "cat.semantics",
+              "best-practice"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#wai-site-footer"
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              ".button-backtotop"
+            ]
+          }
+        ],
+        "bestPracticeViolationCount": 2,
+        "bestPracticePassesCount": 18,
+        "durationMs": 1459.73
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 1,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 1,
+        "confirmedViolations": [],
+        "unverifiedViolations": [
+          {
+            "code": "WCAG_2_1_2_KEYBOARD_TRAP",
+            "wcagCriterion": "2.1.2",
+            "wcagLevel": "A",
+            "wcagTitle": "No Keyboard Trap",
+            "message": "WCAG 2.1.2 Keyboard Trap: focus entered non-modal SCC (3 states inside body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)) with zero structural exits under Tab, Shift+Tab, or Escape while 53 other tabbable page controls exist.",
+            "trace": [
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Enter"
+            ],
+            "stateId": "S_5f4822a766",
+            "evidence": {
+              "sccStateIds": [
+                "S_d1ac25f52e",
+                "S_5f4822a766",
+                "S_aebeda2b44"
+              ],
+              "widgetContainerSelector": null,
+              "widgetContainerRole": null,
+              "trappedSelectors": [
+                "body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+                "#ex_label",
+                "body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > div:nth-of-type(3) > button:nth-of-type(1)"
+              ],
+              "outsideTabbableCount": 53,
+              "structuralExitKeysChecked": [
+                "Tab",
+                "Shift+Tab",
+                "Escape"
+              ]
+            },
+            "replayVerified": false,
+            "replayError": "Replay entry state is modal or document.body."
+          }
+        ],
+        "stats": {
+          "exploredStates": 40,
+          "rawDistinctConcreteNodes": 44,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 44,
+          "quotientCompressionRatio": 1.1,
+          "totalTransitions": 139,
+          "replaysPerformed": 101,
+          "maxDepthReached": 15,
+          "budgetExhausted": true,
+          "durationMs": 35719,
+          "sccCount": 10,
+          "trapSccCount": 3
+        },
+        "bounds": {
+          "maxStates": 40,
+          "maxDepth": 16,
+          "maxTransitions": 160
+        },
+        "exploreDurationMs": 35785.72,
+        "replayDurationMs": 10215.86,
+        "totalDurationMs": 46001.58
+      },
+      "artifacts": {
+        "earlPath": "artifacts/live-earl/w3c-apg-dialog.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "target": {
+        "id": "w3c-apg-combobox",
+        "category": "w3c-apg-reference",
+        "label": "W3C APG Combobox Autocomplete Example",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/",
+        "notes": "Official W3C APG reference combobox example (precision / low-FP check)."
+      },
+      "status": "scanned",
+      "httpStatus": 200,
+      "finalUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/",
+      "axe": {
+        "mode": "initial",
+        "skipped": false,
+        "violations": [],
+        "violationCount": 0,
+        "passesCount": 34,
+        "incompleteCount": 1,
+        "bestPracticeViolations": [
+          {
+            "id": "landmark-no-duplicate-contentinfo",
+            "impact": "moderate",
+            "description": "Ensure the document has at most one contentinfo landmark",
+            "help": "Document should not have more than one contentinfo landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-contentinfo?application=playwright",
+            "tags": [
+              "cat.semantics",
+              "best-practice"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#wai-site-footer"
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              ".button-backtotop"
+            ]
+          }
+        ],
+        "bestPracticeViolationCount": 2,
+        "bestPracticePassesCount": 20,
+        "durationMs": 471.74
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 1,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 1,
+        "confirmedViolations": [],
+        "unverifiedViolations": [
+          {
+            "code": "WCAG_2_1_2_KEYBOARD_TRAP",
+            "wcagCriterion": "2.1.2",
+            "wcagLevel": "A",
+            "wcagTitle": "No Keyboard Trap",
+            "message": "WCAG 2.1.2 Keyboard Trap: focus entered non-modal SCC (3 states inside body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)) with zero structural exits under Tab, Shift+Tab, or Escape while 57 other tabbable page controls exist.",
+            "trace": [
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Tab",
+              "Enter"
+            ],
+            "stateId": "S_74a51377b6",
+            "evidence": {
+              "sccStateIds": [
+                "S_65bcb0e5d8",
+                "S_74a51377b6",
+                "S_6c947ad564"
+              ],
+              "widgetContainerSelector": null,
+              "widgetContainerRole": null,
+              "trappedSelectors": [
+                "body:nth-of-type(1) > div:nth-of-type(3) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(5) > a:nth-of-type(1)",
+                "#ex_label",
+                "#cb1-input"
+              ],
+              "outsideTabbableCount": 57,
+              "structuralExitKeysChecked": [
+                "Tab",
+                "Shift+Tab",
+                "Escape"
+              ]
+            },
+            "replayVerified": false,
+            "replayError": "Escaped widget on Tab step 1 to #ex_label-codepenbutton."
+          }
+        ],
+        "stats": {
+          "exploredStates": 40,
+          "rawDistinctConcreteNodes": 44,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 44,
+          "quotientCompressionRatio": 1.1,
+          "totalTransitions": 144,
+          "replaysPerformed": 106,
+          "maxDepthReached": 15,
+          "budgetExhausted": true,
+          "durationMs": 29113,
+          "sccCount": 10,
+          "trapSccCount": 3
+        },
+        "bounds": {
+          "maxStates": 40,
+          "maxDepth": 16,
+          "maxTransitions": 160
+        },
+        "exploreDurationMs": 29172.12,
+        "replayDurationMs": 3429.37,
+        "totalDurationMs": 32601.49
+      },
+      "artifacts": {
+        "earlPath": "artifacts/live-earl/w3c-apg-combobox.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "target": {
+        "id": "czech-dia-portal",
+        "category": "eu-czech-public",
+        "label": "Czech Digital & Information Agency (dia.gov.cz)",
+        "url": "https://www.dia.gov.cz/cs",
+        "notes": "Official Czech Digital & Information Agency (DIA), Act No. 99/2019 Coll. authority."
+      },
+      "status": "scanned",
+      "httpStatus": 200,
+      "finalUrl": "https://www.dia.gov.cz/cs",
+      "axe": {
+        "mode": "initial",
+        "skipped": false,
+        "violations": [
+          {
+            "id": "aria-allowed-attr",
+            "impact": "critical",
+            "description": "Ensure an element's role supports its ARIA attributes",
+            "help": "Elements must only use supported ARIA attributes",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=playwright",
+            "tags": [
+              "cat.aria",
+              "wcag2a",
+              "wcag412",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "RGAAv4",
+              "RGAA-7.1.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "iframe .ytmVideoInfoVideoTitle"
+            ]
+          },
+          {
+            "id": "aria-prohibited-attr",
+            "impact": "serious",
+            "description": "Ensure ARIA attributes are not prohibited for an element's role",
+            "help": "Elements must only use permitted ARIA attributes",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+            "tags": [
+              "cat.aria",
+              "wcag2a",
+              "wcag412",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "RGAAv4",
+              "RGAA-7.1.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "iframe #movie_player"
+            ]
+          },
+          {
+            "id": "button-name",
+            "impact": "critical",
+            "description": "Ensure buttons have discernible text",
+            "help": "Buttons must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.9.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "iframe .ytmVideoInfoChannelAvatar"
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "nodeCount": 4,
+            "targets": [
+              ":root > .gov-card-grid--space-between[justify-content=\"space-between\"][gap=\"s\"] > gov-flex[align-items=\"flex-end\"][justify-content=\"space-between\"][gap=\"m\"] > gov-flex[gap=\"s\"][direction=\"column\"][responsive=\"true\"] > .capitalize.gov-color--text-placeholder[responsive=\"false\"] > .gov-text--body-s.pt-px.italic",
+              "time[datetime=\"2026-12-22\"]",
+              ":root > .gov-card-grid--space-between[justify-content=\"space-between\"][gap=\"s\"] > gov-flex[align-items=\"flex-end\"][justify-content=\"space-between\"][gap=\"m\"] > gov-flex[gap=\"s\"][direction=\"column\"][responsive=\"true\"] > .capitalize.gov-color--text-placeholder[responsive=\"false\"] > .gov-text--body-s.pt-px.italic",
+              "time[datetime=\"2026-12-18\"]"
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+            "tags": [
+              "cat.semantics",
+              "wcag21a",
+              "wcag253",
+              "EN-301-549",
+              "EN-9.2.5.3",
+              "RGAAv4",
+              "RGAA-6.1.5"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              ".element[href$=\"kc.dia.gov.cz\"]"
+            ]
+          },
+          {
+            "id": "link-in-text-block",
+            "impact": "serious",
+            "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+            "help": "Links must be distinguishable without relying on color",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-in-text-block?application=playwright",
+            "tags": [
+              "cat.color",
+              "wcag2a",
+              "wcag141",
+              "TTv5",
+              "TT13.a",
+              "EN-301-549",
+              "EN-9.1.4.1",
+              "RGAAv4",
+              "RGAA-10.6.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#cookiescript_readmore"
+            ]
+          },
+          {
+            "id": "target-size",
+            "impact": "serious",
+            "description": "Ensure touch targets have sufficient size and space",
+            "help": "All touch targets must be 24px large, or leave sufficient space",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/target-size?application=playwright",
+            "tags": [
+              "cat.sensory-and-visual-cues",
+              "wcag22aa",
+              "wcag258",
+              "EN-301-549v4",
+              "EN-9.2.5.8"
+            ],
+            "nodeCount": 5,
+            "targets": [
+              "button[aria-label=\"Přejít na slide 1\"]",
+              "button[aria-label=\"Přejít na slide 2\"]",
+              "button[aria-label=\"Přejít na slide 3\"]",
+              "button[aria-label=\"Přejít na slide 4\"]",
+              "button[aria-label=\"Přejít na slide 5\"]"
+            ]
+          }
+        ],
+        "violationCount": 7,
+        "passesCount": 36,
+        "incompleteCount": 4,
+        "bestPracticeViolations": [
+          {
+            "id": "region",
+            "impact": "moderate",
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#infobar"
+            ]
+          }
+        ],
+        "bestPracticeViolationCount": 1,
+        "bestPracticePassesCount": 22,
+        "durationMs": 425.95
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 2,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 2,
+        "confirmedViolations": [],
+        "unverifiedViolations": [
+          {
+            "code": "WCAG_2_1_2_KEYBOARD_TRAP",
+            "wcagCriterion": "2.1.2",
+            "wcagLevel": "A",
+            "wcagTitle": "No Keyboard Trap",
+            "message": "WCAG 2.1.2 Keyboard Trap: focus entered non-modal SCC (2 states inside #cookiescript_injected) with zero structural exits under Tab, Shift+Tab, or Escape while 63 other tabbable page controls exist.",
+            "trace": [
+              "Tab"
+            ],
+            "stateId": "S_e571f6d62c",
+            "evidence": {
+              "sccStateIds": [
+                "S_6052ff477b",
+                "S_e571f6d62c"
+              ],
+              "widgetContainerSelector": "#cookiescript_injected",
+              "widgetContainerRole": "dialog",
+              "trappedSelectors": [
+                "#cookiescript_injected",
+                "#cookiescript_close"
+              ],
+              "outsideTabbableCount": 63,
+              "structuralExitKeysChecked": [
+                "Tab",
+                "Shift+Tab",
+                "Escape"
+              ]
+            },
+            "replayVerified": false,
+            "replayError": "Escaped widget on Tab step 6 to body."
+          },
+          {
+            "code": "WCAG_2_4_11_FOCUS_OBSCURED",
+            "wcagCriterion": "2.4.11",
+            "wcagLevel": "AA",
+            "wcagTitle": "Focus Not Obscured (Minimum)",
+            "message": "WCAG 2.4.11 Focus Not Obscured: focused target #cookiescript_reject is 100% obscured (9/9 CDP hit-test points) by body > gov-container > main > section:nth-of-type(1) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > picture > img (<img>).",
+            "trace": [
+              "Shift+Tab",
+              "Shift+Tab",
+              "Enter"
+            ],
+            "stateId": "S_06698cb076",
+            "evidence": {
+              "ltlfFormula": "G((hasFocusedInteractiveElement & !(modalOpen & !focusInsideModal)) -> !focusFullyObscured)",
+              "activeElementSelector": "#cookiescript_reject",
+              "activeElementRole": "button",
+              "effectiveSelector": "#cookiescript_reject",
+              "axRole": "button",
+              "predicates": {
+                "modalOpen": false,
+                "focusInsideModal": false,
+                "focusOnInvoker": true,
+                "hasActiveDescendant": false,
+                "activeDescendantValidInAXTree": true,
+                "hasFocusedInteractiveElement": true,
+                "focusFullyObscured": true
+              },
+              "targetSelector": "#cookiescript_reject",
+              "targetRect": {
+                "x": 232.91,
+                "y": 646.8,
+                "width": 166.59,
+                "height": 38
+              },
+              "obscuredPoints": 9,
+              "totalPoints": 9,
+              "coveringSelector": "body > gov-container > main > section:nth-of-type(1) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > picture > img",
+              "coveringSummary": "body > gov-container > main > section:nth-of-type(1) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > picture > img (<img>)"
+            },
+            "replayVerified": false,
+            "replayError": "Safety-LTL_f spec G((hasFocusedInteractiveElement & !(modalOpen & !focusInsideModal)) -> !focusFullyObscured) held on fresh replay."
+          }
+        ],
+        "stats": {
+          "exploredStates": 26,
+          "rawDistinctConcreteNodes": 23,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 26,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 83,
+          "replaysPerformed": 62,
+          "maxDepthReached": 16,
+          "budgetExhausted": true,
+          "durationMs": 31319,
+          "sccCount": 5,
+          "trapSccCount": 1
+        },
+        "bounds": {
+          "maxStates": 40,
+          "maxDepth": 16,
+          "maxTransitions": 160
+        },
+        "exploreDurationMs": 31383.03,
+        "replayDurationMs": 9990.06,
+        "totalDurationMs": 41373.09
+      },
+      "artifacts": {
+        "earlPath": "artifacts/live-earl/czech-dia-portal.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "target": {
+        "id": "czech-designsystem-dialog",
+        "category": "eu-czech-public",
+        "label": "Czech eGov Design System — Dialog Component",
+        "url": "https://designsystem.gov.cz/komponenty/dialog",
+        "notes": "Interactive dialog component documentation page on designsystem.gov.cz."
+      },
+      "status": "scanned",
+      "httpStatus": 200,
+      "finalUrl": "https://designsystem.gov.cz/komponenty/dialog",
+      "axe": {
+        "mode": "initial",
+        "skipped": false,
+        "violations": [
+          {
+            "id": "button-name",
+            "impact": "critical",
+            "description": "Ensure buttons have discernible text",
+            "help": "Buttons must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.9.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              ".gov-footer__up > button[type=\"button\"]"
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+            "tags": [
+              "cat.semantics",
+              "wcag21a",
+              "wcag253",
+              "EN-301-549",
+              "EN-9.2.5.3",
+              "RGAAv4",
+              "RGAA-6.1.5"
+            ],
+            "nodeCount": 2,
+            "targets": [
+              "a[href=\"/\"]",
+              ".sample-content[type=\"solid\"] > button[type=\"button\"]"
+            ]
+          },
+          {
+            "id": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "help": "Links must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag244",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.2.4.4",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-6.2.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "a[href$=\"agentura_dia\"][rel=\"noreferres nofollow\"][target=\"_blank\"]"
+            ]
+          }
+        ],
+        "violationCount": 3,
+        "passesCount": 27,
+        "incompleteCount": 2,
+        "bestPracticeViolations": [
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "description": "Ensure the order of headings is semantically correct",
+            "help": "Heading levels should only increase by one",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright",
+            "tags": [
+              "cat.semantics",
+              "best-practice"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              ".gov-footer__main > li:nth-child(1) > h5"
+            ]
+          }
+        ],
+        "bestPracticeViolationCount": 1,
+        "bestPracticePassesCount": 15,
+        "durationMs": 326.93
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 0,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 0,
+        "confirmedViolations": [],
+        "unverifiedViolations": [],
+        "stats": {
+          "exploredStates": 33,
+          "rawDistinctConcreteNodes": 33,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 33,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 110,
+          "replaysPerformed": 80,
+          "maxDepthReached": 16,
+          "budgetExhausted": true,
+          "durationMs": 22435,
+          "sccCount": 3,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 40,
+          "maxDepth": 16,
+          "maxTransitions": 160
+        },
+        "exploreDurationMs": 22581.51,
+        "replayDurationMs": 0.88,
+        "totalDurationMs": 22582.39
+      },
+      "artifacts": {
+        "earlPath": "artifacts/live-earl/czech-designsystem-dialog.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "target": {
+        "id": "czech-portal-gov",
+        "category": "eu-czech-public",
+        "label": "Czech Citizen Portal (portal.gov.cz)",
+        "url": "https://portal.gov.cz/",
+        "notes": "Czech national public-sector portal (Act No. 99/2019 Coll. / EU WAD)."
+      },
+      "status": "scanned",
+      "httpStatus": 200,
+      "finalUrl": "https://portal.gov.cz/",
+      "axe": {
+        "mode": "initial",
+        "skipped": false,
+        "violations": [
+          {
+            "id": "button-name",
+            "impact": "critical",
+            "description": "Ensure buttons have discernible text",
+            "help": "Buttons must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.9.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "rpp-pvs-search,rpp-gov-button[slot=\"button\"] > .element[type=\"button\"]"
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+            "tags": [
+              "cat.semantics",
+              "wcag21a",
+              "wcag253",
+              "EN-301-549",
+              "EN-9.2.5.3",
+              "RGAAv4",
+              "RGAA-6.1.5"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#chatbot-button-default"
+            ]
+          },
+          {
+            "id": "meta-viewport",
+            "impact": "moderate",
+            "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+            "help": "Zooming and scaling must not be disabled",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=playwright",
+            "tags": [
+              "cat.sensory-and-visual-cues",
+              "wcag2aa",
+              "wcag144",
+              "EN-301-549",
+              "EN-9.1.4.4",
+              "ACT",
+              "RGAAv4",
+              "RGAA-10.4.2"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "meta[name=\"viewport\"]"
+            ]
+          },
+          {
+            "id": "select-name",
+            "impact": "critical",
+            "description": "Ensure select element has an accessible name",
+            "help": "Select element must have an accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright",
+            "tags": [
+              "cat.forms",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.n",
+              "TTv5",
+              "TT5.c",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.1.1"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#pvs-gov3-language-selector"
+            ]
+          }
+        ],
+        "violationCount": 4,
+        "passesCount": 29,
+        "incompleteCount": 2,
+        "bestPracticeViolations": [
+          {
+            "id": "aria-dialog-name",
+            "impact": "serious",
+            "description": "Ensure every ARIA dialog and alertdialog node has an accessible name",
+            "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=playwright",
+            "tags": [
+              "cat.aria",
+              "best-practice"
+            ],
+            "nodeCount": 1,
+            "targets": [
+              "#pvs-cookies-popup"
+            ]
+          },
+          {
+            "id": "image-redundant-alt",
+            "impact": "minor",
+            "description": "Ensure image alternative is not repeated as text",
+            "help": "Alternative text of images should not be repeated as text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-redundant-alt?application=playwright",
+            "tags": [
+              "cat.text-alternatives",
+              "best-practice"
+            ],
+            "nodeCount": 3,
+            "targets": [
+              "img[alt=\"Datové schránky\"]",
+              "img[alt=\"eDoklady\"]",
+              "img[alt=\"Česko informuje\"]"
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "nodeCount": 4,
+            "targets": [
+              ".pvs-banner-header",
+              ".gov3-container--no-y-offset.gov3-container:nth-child(5)",
+              ".gov3-container:nth-child(6)",
+              ".u-bg-color--white-overlay"
+            ]
+          }
+        ],
+        "bestPracticeViolationCount": 3,
+        "bestPracticePassesCount": 15,
+        "durationMs": 592.79
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 0,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 0,
+        "confirmedViolations": [],
+        "unverifiedViolations": [],
+        "stats": {
+          "exploredStates": 23,
+          "rawDistinctConcreteNodes": 23,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 23,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 76,
+          "replaysPerformed": 56,
+          "maxDepthReached": 16,
+          "budgetExhausted": true,
+          "durationMs": 40889,
+          "sccCount": 4,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 40,
+          "maxDepth": 16,
+          "maxTransitions": 160
+        },
+        "exploreDurationMs": 40976.57,
+        "replayDurationMs": 0.83,
+        "totalDurationMs": 40977.4
+      },
+      "artifacts": {
+        "earlPath": "artifacts/live-earl/czech-portal-gov.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "target": {
+        "id": "eu-commission-portal",
+        "category": "eu-czech-public",
+        "label": "European Commission Official Portal (commission.europa.eu)",
+        "url": "https://commission.europa.eu/index_en",
+        "notes": "Official European Commission public portal."
+      },
+      "status": "scanned",
+      "httpStatus": 200,
+      "finalUrl": "https://commission.europa.eu/index_en",
+      "axe": {
+        "mode": "initial",
+        "skipped": false,
+        "violations": [],
+        "violationCount": 0,
+        "passesCount": 30,
+        "incompleteCount": 1,
+        "bestPracticeViolations": [
+          {
+            "id": "region",
+            "impact": "moderate",
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "nodeCount": 2,
+            "targets": [
+              ".wt-globan--text-long",
+              "#block-ewcms-theme-page-header"
+            ]
+          }
+        ],
+        "bestPracticeViolationCount": 1,
+        "bestPracticePassesCount": 17,
+        "durationMs": 557.6
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 2,
+        "confirmedViolationCount": 1,
+        "unverifiedViolationCount": 1,
+        "confirmedViolations": [
+          {
+            "code": "WCAG_2_4_3_MODAL_FOCUS_RETURN",
+            "wcagCriterion": "2.4.3",
+            "wcagLevel": "A",
+            "wcagTitle": "Focus Order (Modal Focus Return)",
+            "message": "WCAG 2.4.3 Modal Focus Return: after closing modal #___w2xtlp0och___, focus landed on #edit-keys instead of returning to invoker body:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(1).",
+            "trace": [
+              "Shift+Tab",
+              "Enter",
+              "Escape"
+            ],
+            "stateId": "S_7a9dab6278",
+            "evidence": {
+              "ltlfFormula": "G((modalOpen & X(!modalOpen)) -> X_w(focusOnInvoker))",
+              "activeElementSelector": "#edit-keys",
+              "activeElementRole": "searchbox",
+              "effectiveSelector": "#edit-keys",
+              "axRole": "searchbox",
+              "predicates": {
+                "modalOpen": false,
+                "focusInsideModal": false,
+                "focusOnInvoker": false,
+                "hasActiveDescendant": false,
+                "activeDescendantValidInAXTree": true,
+                "hasFocusedInteractiveElement": true,
+                "focusFullyObscured": false
+              },
+              "closedModalSelector": "#___w2xtlp0och___",
+              "expectedInvokerSelector": "body:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(1)",
+              "actualFocusSelector": "#edit-keys"
+            },
+            "replayVerified": true
+          }
+        ],
+        "unverifiedViolations": [
+          {
+            "code": "WCAG_2_4_11_FOCUS_OBSCURED",
+            "wcagCriterion": "2.4.11",
+            "wcagLevel": "AA",
+            "wcagTitle": "Focus Not Obscured (Minimum)",
+            "message": "WCAG 2.4.11 Focus Not Obscured: focused target body:nth-of-type(1) > div:nth-of-type(3) > footer:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1) is 100% obscured (9/9 CDP hit-test points) by body > div:nth-of-type(1) > div > div (<div>).",
+            "trace": [
+              "Shift+Tab",
+              "Shift+Tab"
+            ],
+            "stateId": "S_b42e00164f",
+            "evidence": {
+              "ltlfFormula": "G((hasFocusedInteractiveElement & !(modalOpen & !focusInsideModal)) -> !focusFullyObscured)",
+              "activeElementSelector": "body:nth-of-type(1) > div:nth-of-type(3) > footer:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+              "activeElementRole": "link",
+              "effectiveSelector": "body:nth-of-type(1) > div:nth-of-type(3) > footer:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+              "axRole": "link",
+              "predicates": {
+                "modalOpen": false,
+                "focusInsideModal": false,
+                "focusOnInvoker": false,
+                "hasActiveDescendant": false,
+                "activeDescendantValidInAXTree": true,
+                "hasFocusedInteractiveElement": true,
+                "focusFullyObscured": true
+              },
+              "targetSelector": "body:nth-of-type(1) > div:nth-of-type(3) > footer:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(6) > a:nth-of-type(1)",
+              "targetRect": {
+                "x": 846.69,
+                "y": 624.09,
+                "width": 94.42,
+                "height": 24
+              },
+              "obscuredPoints": 9,
+              "totalPoints": 9,
+              "coveringSelector": "body > div:nth-of-type(1) > div > div",
+              "coveringSummary": "body > div:nth-of-type(1) > div > div (<div>)"
+            },
+            "replayVerified": false,
+            "replayError": "Safety-LTL_f spec G((hasFocusedInteractiveElement & !(modalOpen & !focusInsideModal)) -> !focusFullyObscured) held on fresh replay."
+          }
+        ],
+        "stats": {
+          "exploredStates": 40,
+          "rawDistinctConcreteNodes": 28,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 40,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 160,
+          "replaysPerformed": 141,
+          "maxDepthReached": 6,
+          "budgetExhausted": true,
+          "durationMs": 78066,
+          "sccCount": 31,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 40,
+          "maxDepth": 16,
+          "maxTransitions": 160
+        },
+        "exploreDurationMs": 78147.3,
+        "replayDurationMs": 9761.89,
+        "totalDurationMs": 87909.19
+      },
+      "artifacts": {
+        "earlPath": "artifacts/live-earl/eu-commission-portal.earl.jsonld",
+        "witnessPath": "artifacts/live-witnesses/eu-commission-portal.a11y-bbc.spec.ts"
+      }
+    }
+  ]
+}

@@ -1,0 +1,848 @@
+{
+  "generatedAt": "2026-12-30T13:34:17.585Z",
+  "environment": {
+    "node": "v22.22.2",
+    "playwright": "1.66.1",
+    "axeCorePlaywright": "4.14.1"
+  },
+  "axeConfiguration": {
+    "strictWcagTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "bestPracticeTags": [
+      "best-practice"
+    ]
+  },
+  "summary": {
+    "totalFixtures": 6,
+    "brokenFixtures": 3,
+    "cleanFixtures": 3,
+    "axeInitial": {
+      "widgetMetrics": {
+        "truePositives": 0,
+        "falsePositives": 0,
+        "falseNegatives": 3,
+        "trueNegatives": 3,
+        "precision": null,
+        "recall": 0
+      },
+      "brokenStrictViolations": 0,
+      "cleanStrictViolations": 0,
+      "bestPracticeViolations": 0,
+      "minPassesCount": 15,
+      "maxPassesCount": 21,
+      "totalPassesCount": 108,
+      "totalDurationMs": 1016.33,
+      "meanDurationMs": 169.39
+    },
+    "axeOpened": {
+      "widgetMetrics": {
+        "truePositives": 0,
+        "falsePositives": 0,
+        "falseNegatives": 3,
+        "trueNegatives": 3,
+        "precision": null,
+        "recall": 0
+      },
+      "brokenStrictViolations": 0,
+      "cleanStrictViolations": 0,
+      "bestPracticeViolations": 0,
+      "minPassesCount": 18,
+      "maxPassesCount": 24,
+      "totalPassesCount": 124,
+      "totalDurationMs": 1351,
+      "meanDurationMs": 225.17
+    },
+    "a11yBbc": {
+      "widgetMetrics": {
+        "truePositives": 3,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "trueNegatives": 3,
+        "precision": 1,
+        "recall": 1
+      },
+      "bugMetrics": {
+        "totalExpectedBugs": 5,
+        "truePositives": 5,
+        "falsePositives": 0,
+        "falseNegatives": 0,
+        "precision": 1,
+        "recall": 1
+      },
+      "totalCandidateViolations": 5,
+      "totalConfirmedViolations": 5,
+      "replayVerificationRate": 1,
+      "totalExploreDurationMs": 24540.89,
+      "totalReplayDurationMs": 2733.66,
+      "totalDurationMs": 27274.55,
+      "meanDurationMs": 4545.76
+    },
+    "comboboxQuotient": {
+      "broken": {
+        "exploredStates": 8,
+        "rawDistinctConcreteNodes": 10,
+        "collectionItemsAbstracted": 100,
+        "quotientRepresentedConcreteStates": 105,
+        "quotientCompressionRatio": 13.13,
+        "durationMs": 5739.97
+      },
+      "clean": {
+        "exploredStates": 7,
+        "rawDistinctConcreteNodes": 9,
+        "collectionItemsAbstracted": 100,
+        "quotientRepresentedConcreteStates": 104,
+        "quotientCompressionRatio": 14.86,
+        "durationMs": 4092.51
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "fixture": {
+        "id": "modal-broken",
+        "widgetType": "modal-dialog",
+        "variant": "broken",
+        "title": "Modal Dialog (Broken Focus Containment & Restore)",
+        "path": "/modal-broken.html",
+        "counterpartId": "modal-clean",
+        "wcagCriteria": [
+          "2.4.3",
+          "2.1.1"
+        ],
+        "expectedBugs": [
+          "WCAG_2_4_3_MODAL_FOCUS_ESCAPE",
+          "WCAG_2_4_3_MODAL_FOCUS_RETURN"
+        ],
+        "openAction": {
+          "selector": "#open-modal-btn",
+          "key": "Enter",
+          "description": "Activate the modal trigger button with Enter to open the dialog"
+        },
+        "description": "W3C APG modal dialog with valid static ARIA at rest and when opened, but Tab escapes behind the open dialog and Escape drops focus to document.body instead of restoring the invoker."
+      },
+      "url": "http://127.0.0.1:60474/modal-broken.html",
+      "axe": {
+        "fixtureId": "modal-broken",
+        "url": "http://127.0.0.1:60474/modal-broken.html",
+        "initial": {
+          "mode": "initial",
+          "skipped": false,
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 15,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 10,
+          "durationMs": 175.18
+        },
+        "opened": {
+          "mode": "opened",
+          "skipped": false,
+          "actionDescription": "Activate the modal trigger button with Enter to open the dialog",
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 20,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 12,
+          "durationMs": 167.73
+        },
+        "totalDurationMs": 811.52
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 2,
+        "confirmedViolationCount": 2,
+        "unverifiedViolationCount": 0,
+        "confirmedCodes": [
+          "WCAG_2_4_3_MODAL_FOCUS_ESCAPE",
+          "WCAG_2_4_3_MODAL_FOCUS_RETURN"
+        ],
+        "matchedExpectedCodes": [
+          "WCAG_2_4_3_MODAL_FOCUS_ESCAPE",
+          "WCAG_2_4_3_MODAL_FOCUS_RETURN"
+        ],
+        "missedExpectedCodes": [],
+        "unexpectedCodes": [],
+        "replayVerifiedRatio": "2/2 (100%)",
+        "exploreDurationMs": 4322.09,
+        "replayDurationMs": 474.49,
+        "totalDurationMs": 4796.58,
+        "stats": {
+          "exploredStates": 11,
+          "rawDistinctConcreteNodes": 7,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 11,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 49,
+          "replaysPerformed": 45,
+          "maxDepthReached": 7,
+          "budgetExhausted": false,
+          "durationMs": 4272,
+          "sccCount": 1,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 64,
+          "maxDepth": 12,
+          "maxTransitions": 250
+        },
+        "violations": [
+          {
+            "code": "WCAG_2_4_3_MODAL_FOCUS_ESCAPE",
+            "wcagCriterion": "2.4.3",
+            "wcagLevel": "A",
+            "wcagTitle": "Focus Order (Modal Containment)",
+            "message": "WCAG 2.4.3 Modal Focus Escape: while modal #profile-dialog remained open, keyboard focus escaped outside the modal to #open-modal-btn.",
+            "trace": [
+              "Tab",
+              "Tab",
+              "Enter",
+              "Shift+Tab"
+            ],
+            "stateId": "S_8f670135c5",
+            "evidence": {
+              "ltlfFormula": "G(modalOpen -> focusInsideModal)",
+              "activeElementSelector": "#open-modal-btn",
+              "activeElementRole": "button",
+              "effectiveSelector": "#open-modal-btn",
+              "axRole": "button",
+              "predicates": {
+                "modalOpen": true,
+                "focusInsideModal": false,
+                "focusOnInvoker": true,
+                "hasActiveDescendant": false,
+                "activeDescendantValidInAXTree": true,
+                "hasFocusedInteractiveElement": true,
+                "focusFullyObscured": true
+              },
+              "modalSelector": "#profile-dialog",
+              "focusInsideModal": false
+            },
+            "replayVerified": true
+          },
+          {
+            "code": "WCAG_2_4_3_MODAL_FOCUS_RETURN",
+            "wcagCriterion": "2.4.3",
+            "wcagLevel": "A",
+            "wcagTitle": "Focus Order (Modal Focus Return)",
+            "message": "WCAG 2.4.3 Modal Focus Return: after closing modal #profile-dialog, focus landed on body instead of returning to invoker #open-modal-btn.",
+            "trace": [
+              "Tab",
+              "Tab",
+              "Enter",
+              "Escape"
+            ],
+            "stateId": "S_3859652a2c",
+            "evidence": {
+              "ltlfFormula": "G((modalOpen & X(!modalOpen)) -> X_w(focusOnInvoker))",
+              "activeElementSelector": "body",
+              "activeElementRole": "document",
+              "effectiveSelector": "body",
+              "axRole": "none",
+              "predicates": {
+                "modalOpen": false,
+                "focusInsideModal": false,
+                "focusOnInvoker": false,
+                "hasActiveDescendant": false,
+                "activeDescendantValidInAXTree": true,
+                "hasFocusedInteractiveElement": false,
+                "focusFullyObscured": false
+              },
+              "closedModalSelector": "#profile-dialog",
+              "expectedInvokerSelector": "#open-modal-btn",
+              "actualFocusSelector": "body"
+            },
+            "replayVerified": true
+          }
+        ]
+      },
+      "artifacts": {
+        "earlPath": "artifacts/earl/modal-broken.earl.jsonld",
+        "witnessPath": "artifacts/witnesses/modal-broken.a11y-bbc.spec.ts"
+      }
+    },
+    {
+      "fixture": {
+        "id": "modal-clean",
+        "widgetType": "modal-dialog",
+        "variant": "clean",
+        "title": "Modal Dialog (Spec-Compliant APG Control)",
+        "path": "/modal-clean.html",
+        "counterpartId": "modal-broken",
+        "wcagCriteria": [
+          "2.4.3",
+          "2.1.1"
+        ],
+        "expectedBugs": [],
+        "openAction": {
+          "selector": "#open-modal-btn",
+          "key": "Enter",
+          "description": "Activate the modal trigger button with Enter to open the dialog"
+        },
+        "description": "Spec-compliant W3C APG modal dialog that traps Tab/Shift+Tab inside the open modal and restores focus to the invoker button on Escape or Close."
+      },
+      "url": "http://127.0.0.1:60474/modal-clean.html",
+      "axe": {
+        "fixtureId": "modal-clean",
+        "url": "http://127.0.0.1:60474/modal-clean.html",
+        "initial": {
+          "mode": "initial",
+          "skipped": false,
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 15,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 10,
+          "durationMs": 160.91
+        },
+        "opened": {
+          "mode": "opened",
+          "skipped": false,
+          "actionDescription": "Activate the modal trigger button with Enter to open the dialog",
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 20,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 12,
+          "durationMs": 170.01
+        },
+        "totalDurationMs": 782.65
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 0,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 0,
+        "confirmedCodes": [],
+        "matchedExpectedCodes": [],
+        "missedExpectedCodes": [],
+        "unexpectedCodes": [],
+        "replayVerifiedRatio": "0/0 (clean)",
+        "exploreDurationMs": 2769.16,
+        "replayDurationMs": 0.95,
+        "totalDurationMs": 2770.1,
+        "stats": {
+          "exploredStates": 7,
+          "rawDistinctConcreteNodes": 7,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 7,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 31,
+          "replaysPerformed": 27,
+          "maxDepthReached": 5,
+          "budgetExhausted": false,
+          "durationMs": 2716,
+          "sccCount": 1,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 64,
+          "maxDepth": 12,
+          "maxTransitions": 250
+        },
+        "violations": []
+      },
+      "artifacts": {
+        "earlPath": "artifacts/earl/modal-clean.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "fixture": {
+        "id": "toolbar-trap-broken",
+        "widgetType": "toolbar",
+        "variant": "broken",
+        "title": "Formatting Toolbar (Broken Non-Modal Keyboard Trap)",
+        "path": "/toolbar-trap-broken.html",
+        "counterpartId": "toolbar-trap-clean",
+        "wcagCriteria": [
+          "2.1.2"
+        ],
+        "expectedBugs": [
+          "WCAG_2_1_2_KEYBOARD_TRAP"
+        ],
+        "openAction": {
+          "selector": "#tb-bold",
+          "key": "Tab",
+          "description": "Focus the toolbar and press Tab inside the trapped toolbar"
+        },
+        "description": "W3C APG formatting toolbar with valid static ARIA, but a buggy keydown handler hijacks Tab/Shift+Tab to loop strictly across the 4 toolbar buttons and ignores Escape."
+      },
+      "url": "http://127.0.0.1:60474/toolbar-trap-broken.html",
+      "axe": {
+        "fixtureId": "toolbar-trap-broken",
+        "url": "http://127.0.0.1:60474/toolbar-trap-broken.html",
+        "initial": {
+          "mode": "initial",
+          "skipped": false,
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 18,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 11,
+          "durationMs": 170.83
+        },
+        "opened": {
+          "mode": "opened",
+          "skipped": false,
+          "actionDescription": "Focus the toolbar and press Tab inside the trapped toolbar",
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 18,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 11,
+          "durationMs": 163.23
+        },
+        "totalDurationMs": 776.28
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 1,
+        "confirmedViolationCount": 1,
+        "unverifiedViolationCount": 0,
+        "confirmedCodes": [
+          "WCAG_2_1_2_KEYBOARD_TRAP"
+        ],
+        "matchedExpectedCodes": [
+          "WCAG_2_1_2_KEYBOARD_TRAP"
+        ],
+        "missedExpectedCodes": [],
+        "unexpectedCodes": [],
+        "replayVerifiedRatio": "1/1 (100%)",
+        "exploreDurationMs": 4374.03,
+        "replayDurationMs": 1366.25,
+        "totalDurationMs": 5740.28,
+        "stats": {
+          "exploredStates": 7,
+          "rawDistinctConcreteNodes": 7,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 7,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 56,
+          "replaysPerformed": 40,
+          "maxDepthReached": 5,
+          "budgetExhausted": false,
+          "durationMs": 4329,
+          "sccCount": 2,
+          "trapSccCount": 1
+        },
+        "bounds": {
+          "maxStates": 64,
+          "maxDepth": 12,
+          "maxTransitions": 250
+        },
+        "violations": [
+          {
+            "code": "WCAG_2_1_2_KEYBOARD_TRAP",
+            "wcagCriterion": "2.1.2",
+            "wcagLevel": "A",
+            "wcagTitle": "No Keyboard Trap",
+            "message": "WCAG 2.1.2 Keyboard Trap: focus entered non-modal SCC (4 states inside #format-toolbar) with zero structural exits under Tab, Shift+Tab, or Escape while 2 other tabbable page controls exist.",
+            "trace": [
+              "Tab",
+              "Tab"
+            ],
+            "stateId": "S_663e8796ea",
+            "evidence": {
+              "sccStateIds": [
+                "S_6bf4866c8b",
+                "S_44dba909da",
+                "S_5120ce82ec",
+                "S_663e8796ea"
+              ],
+              "widgetContainerSelector": "#format-toolbar",
+              "widgetContainerRole": "toolbar",
+              "trappedSelectors": [
+                "#tb-align",
+                "#tb-underline",
+                "#tb-italic",
+                "#tb-bold"
+              ],
+              "outsideTabbableCount": 2,
+              "structuralExitKeysChecked": [
+                "Tab",
+                "Shift+Tab",
+                "Escape"
+              ]
+            },
+            "replayVerified": true
+          }
+        ]
+      },
+      "artifacts": {
+        "earlPath": "artifacts/earl/toolbar-trap-broken.earl.jsonld",
+        "witnessPath": "artifacts/witnesses/toolbar-trap-broken.a11y-bbc.spec.ts"
+      }
+    },
+    {
+      "fixture": {
+        "id": "toolbar-trap-clean",
+        "widgetType": "toolbar",
+        "variant": "clean",
+        "title": "Formatting Toolbar (Spec-Compliant Roving Tabindex)",
+        "path": "/toolbar-trap-clean.html",
+        "counterpartId": "toolbar-trap-broken",
+        "wcagCriteria": [
+          "2.1.2"
+        ],
+        "expectedBugs": [],
+        "openAction": {
+          "selector": "#tb-bold",
+          "key": "ArrowRight",
+          "description": "Focus the toolbar and move roving tabindex with ArrowRight"
+        },
+        "description": "Spec-compliant W3C APG roving-tabindex toolbar where ArrowLeft/ArrowRight/Home/End move internally and Tab/Shift+Tab exit cleanly to surrounding controls."
+      },
+      "url": "http://127.0.0.1:60474/toolbar-trap-clean.html",
+      "axe": {
+        "fixtureId": "toolbar-trap-clean",
+        "url": "http://127.0.0.1:60474/toolbar-trap-clean.html",
+        "initial": {
+          "mode": "initial",
+          "skipped": false,
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 18,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 11,
+          "durationMs": 167.31
+        },
+        "opened": {
+          "mode": "opened",
+          "skipped": false,
+          "actionDescription": "Focus the toolbar and move roving tabindex with ArrowRight",
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 18,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 11,
+          "durationMs": 163.98
+        },
+        "totalDurationMs": 778.77
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 0,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 0,
+        "confirmedCodes": [],
+        "matchedExpectedCodes": [],
+        "missedExpectedCodes": [],
+        "unexpectedCodes": [],
+        "replayVerifiedRatio": "0/0 (clean)",
+        "exploreDurationMs": 4134.57,
+        "replayDurationMs": 0.53,
+        "totalDurationMs": 4135.11,
+        "stats": {
+          "exploredStates": 7,
+          "rawDistinctConcreteNodes": 7,
+          "collectionItemsAbstracted": 0,
+          "collectionCanonicalStates": 0,
+          "quotientRepresentedConcreteStates": 7,
+          "quotientCompressionRatio": 1,
+          "totalTransitions": 56,
+          "replaysPerformed": 40,
+          "maxDepthReached": 5,
+          "budgetExhausted": false,
+          "durationMs": 4084,
+          "sccCount": 1,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 64,
+          "maxDepth": 12,
+          "maxTransitions": 250
+        },
+        "violations": []
+      },
+      "artifacts": {
+        "earlPath": "artifacts/earl/toolbar-trap-clean.earl.jsonld",
+        "witnessPath": null
+      }
+    },
+    {
+      "fixture": {
+        "id": "combobox-broken",
+        "widgetType": "combobox",
+        "variant": "broken",
+        "title": "100-Option Municipality Combobox (Broken ActiveDescendant & Sticky Occlusion)",
+        "path": "/combobox-broken.html",
+        "counterpartId": "combobox-clean",
+        "wcagCriteria": [
+          "4.1.2",
+          "2.4.11"
+        ],
+        "expectedBugs": [
+          "WCAG_4_1_2_BROKEN_ACTIVEDESCENDANT",
+          "WCAG_2_4_11_FOCUS_OBSCURED"
+        ],
+        "openAction": {
+          "selector": "#city-combobox",
+          "key": "ArrowDown",
+          "description": "Open the 100-option municipality combobox with ArrowDown"
+        },
+        "description": "100-option municipality combobox with valid static ARIA at rest and on initial open, but further ArrowDown navigation sets aria-activedescendant to a detached/dangling ID (opt-ghost) and focusing #after-widget scrolls it completely behind the opaque 72px fixed header."
+      },
+      "url": "http://127.0.0.1:60474/combobox-broken.html",
+      "axe": {
+        "fixtureId": "combobox-broken",
+        "url": "http://127.0.0.1:60474/combobox-broken.html",
+        "initial": {
+          "mode": "initial",
+          "skipped": false,
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 21,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 13,
+          "durationMs": 167.47
+        },
+        "opened": {
+          "mode": "opened",
+          "skipped": false,
+          "actionDescription": "Open the 100-option municipality combobox with ArrowDown",
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 24,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 13,
+          "durationMs": 353.91
+        },
+        "totalDurationMs": 1001.51
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 2,
+        "confirmedViolationCount": 2,
+        "unverifiedViolationCount": 0,
+        "confirmedCodes": [
+          "WCAG_4_1_2_BROKEN_ACTIVEDESCENDANT",
+          "WCAG_2_4_11_FOCUS_OBSCURED"
+        ],
+        "matchedExpectedCodes": [
+          "WCAG_4_1_2_BROKEN_ACTIVEDESCENDANT",
+          "WCAG_2_4_11_FOCUS_OBSCURED"
+        ],
+        "missedExpectedCodes": [],
+        "unexpectedCodes": [],
+        "replayVerifiedRatio": "2/2 (100%)",
+        "exploreDurationMs": 4849.24,
+        "replayDurationMs": 890.73,
+        "totalDurationMs": 5739.97,
+        "stats": {
+          "exploredStates": 8,
+          "rawDistinctConcreteNodes": 10,
+          "collectionItemsAbstracted": 100,
+          "collectionCanonicalStates": 3,
+          "quotientRepresentedConcreteStates": 105,
+          "quotientCompressionRatio": 13.13,
+          "totalTransitions": 62,
+          "replaysPerformed": 44,
+          "maxDepthReached": 5,
+          "budgetExhausted": false,
+          "durationMs": 4789,
+          "sccCount": 1,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 64,
+          "maxDepth": 12,
+          "maxTransitions": 250
+        },
+        "violations": [
+          {
+            "code": "WCAG_4_1_2_BROKEN_ACTIVEDESCENDANT",
+            "wcagCriterion": "4.1.2",
+            "wcagLevel": "A",
+            "wcagTitle": "Name, Role, Value (ActiveDescendant AXTree Integrity)",
+            "message": "WCAG 4.1.2 Broken aria-activedescendant: #city-combobox references aria-activedescendant=\"opt-ghost\" which failed DOM/AXTree verification (DANGLING_ID).",
+            "trace": [
+              "Tab",
+              "Tab",
+              "Enter",
+              "ArrowDown"
+            ],
+            "stateId": "S_ba8d36a278",
+            "evidence": {
+              "ltlfFormula": "G(hasActiveDescendant -> activeDescendantValidInAXTree)",
+              "activeElementSelector": "#city-combobox",
+              "activeElementRole": "combobox",
+              "effectiveSelector": "#city-combobox",
+              "axRole": "combobox",
+              "predicates": {
+                "modalOpen": false,
+                "focusInsideModal": false,
+                "focusOnInvoker": true,
+                "hasActiveDescendant": true,
+                "activeDescendantValidInAXTree": false,
+                "hasFocusedInteractiveElement": true,
+                "focusFullyObscured": false
+              },
+              "activeDescendantCheck": {
+                "rawId": "opt-ghost",
+                "resolved": false,
+                "reason": "DANGLING_ID"
+              }
+            },
+            "replayVerified": true
+          },
+          {
+            "code": "WCAG_2_4_11_FOCUS_OBSCURED",
+            "wcagCriterion": "2.4.11",
+            "wcagLevel": "AA",
+            "wcagTitle": "Focus Not Obscured (Minimum)",
+            "message": "WCAG 2.4.11 Focus Not Obscured: focused target #after-widget is 100% obscured (9/9 CDP hit-test points) by #site-header (<header>).",
+            "trace": [
+              "Shift+Tab"
+            ],
+            "stateId": "S_4dbc7070bf",
+            "evidence": {
+              "ltlfFormula": "G((hasFocusedInteractiveElement & !(modalOpen & !focusInsideModal)) -> !focusFullyObscured)",
+              "activeElementSelector": "#after-widget",
+              "activeElementRole": "button",
+              "effectiveSelector": "#after-widget",
+              "axRole": "button",
+              "predicates": {
+                "modalOpen": false,
+                "focusInsideModal": false,
+                "focusOnInvoker": false,
+                "hasActiveDescendant": false,
+                "activeDescendantValidInAXTree": true,
+                "hasFocusedInteractiveElement": true,
+                "focusFullyObscured": true
+              },
+              "targetSelector": "#after-widget",
+              "targetRect": {
+                "x": 284,
+                "y": 0,
+                "width": 236.38,
+                "height": 48
+              },
+              "obscuredPoints": 9,
+              "totalPoints": 9,
+              "coveringSelector": "#site-header",
+              "coveringSummary": "#site-header (<header>)"
+            },
+            "replayVerified": true
+          }
+        ]
+      },
+      "artifacts": {
+        "earlPath": "artifacts/earl/combobox-broken.earl.jsonld",
+        "witnessPath": "artifacts/witnesses/combobox-broken.a11y-bbc.spec.ts"
+      }
+    },
+    {
+      "fixture": {
+        "id": "combobox-clean",
+        "widgetType": "combobox",
+        "variant": "clean",
+        "title": "100-Option Municipality Combobox (Spec-Compliant APG Control)",
+        "path": "/combobox-clean.html",
+        "counterpartId": "combobox-broken",
+        "wcagCriteria": [
+          "4.1.2",
+          "2.4.11"
+        ],
+        "expectedBugs": [],
+        "openAction": {
+          "selector": "#city-combobox",
+          "key": "ArrowDown",
+          "description": "Open the 100-option municipality combobox with ArrowDown"
+        },
+        "description": "Spec-compliant 100-option W3C APG combobox with valid visible aria-activedescendant traversal, Escape close keeping combobox focus, clean Tab exit, and scroll-margin-top preventing sticky header occlusion."
+      },
+      "url": "http://127.0.0.1:60474/combobox-clean.html",
+      "axe": {
+        "fixtureId": "combobox-clean",
+        "url": "http://127.0.0.1:60474/combobox-clean.html",
+        "initial": {
+          "mode": "initial",
+          "skipped": false,
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 21,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 13,
+          "durationMs": 174.63
+        },
+        "opened": {
+          "mode": "opened",
+          "skipped": false,
+          "actionDescription": "Open the 100-option municipality combobox with ArrowDown",
+          "violations": [],
+          "violationCount": 0,
+          "passesCount": 24,
+          "incompleteCount": 0,
+          "bestPracticeViolations": [],
+          "bestPracticeViolationCount": 0,
+          "bestPracticePassesCount": 13,
+          "durationMs": 332.14
+        },
+        "totalDurationMs": 1003.71
+      },
+      "a11yBbc": {
+        "candidateViolationCount": 0,
+        "confirmedViolationCount": 0,
+        "unverifiedViolationCount": 0,
+        "confirmedCodes": [],
+        "matchedExpectedCodes": [],
+        "missedExpectedCodes": [],
+        "unexpectedCodes": [],
+        "replayVerifiedRatio": "0/0 (clean)",
+        "exploreDurationMs": 4091.8,
+        "replayDurationMs": 0.71,
+        "totalDurationMs": 4092.51,
+        "stats": {
+          "exploredStates": 7,
+          "rawDistinctConcreteNodes": 9,
+          "collectionItemsAbstracted": 100,
+          "collectionCanonicalStates": 3,
+          "quotientRepresentedConcreteStates": 104,
+          "quotientCompressionRatio": 14.86,
+          "totalTransitions": 52,
+          "replaysPerformed": 36,
+          "maxDepthReached": 5,
+          "budgetExhausted": false,
+          "durationMs": 4048,
+          "sccCount": 1,
+          "trapSccCount": 0
+        },
+        "bounds": {
+          "maxStates": 64,
+          "maxDepth": 12,
+          "maxTransitions": 250
+        },
+        "violations": []
+      },
+      "artifacts": {
+        "earlPath": "artifacts/earl/combobox-clean.earl.jsonld",
+        "witnessPath": null
+      }
+    }
+  ]
+}

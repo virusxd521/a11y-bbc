@@ -1,0 +1,30 @@
+{
+  "name": "a11y-bbc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic neuro-symbolic bounded model checking for interactive web accessibility",
+  "license": "MIT",
+  "author": "Daniel Benisti",
+  "type": "module",
+  "bin": {
+    "a11y-bbc": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "benchmark": "tsx src/benchmark/run-benchmark.ts",
+    "test:witnesses": "playwright test",
+    "verify:witnesses": "tsx src/benchmark/verify-witnesses.ts",
+    "scan": "tsx src/cli.ts",
+    "live-scan": "tsx src/benchmark/live-scan.ts"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0",
+    "playwright": "^1.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

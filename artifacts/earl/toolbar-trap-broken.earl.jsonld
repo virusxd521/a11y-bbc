@@ -1,0 +1,202 @@
+{
+  "@context": {
+    "earl": "http://www.w3.org/ns/earl#",
+    "dct": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "wcag": "https://www.w3.org/TR/WCAG22/#",
+    "a11ybbc": "https://a11y-bbc.org/ns#"
+  },
+  "@type": "earl:EvaluationReport",
+  "dct:title": "A11y-BBC Verification Certificate: toolbar-trap-broken",
+  "dct:date": "2026-12-30T13:34:00.832Z",
+  "partialScopeVerificationOnly": true,
+  "a11ybbc:partialScopeVerificationOnly": true,
+  "exploredBounds": {
+    "maxStates": 64,
+    "maxDepth": 12,
+    "maxTransitions": 250,
+    "exploredStates": 7,
+    "rawDistinctConcreteNodes": 7,
+    "collectionItemsAbstracted": 0,
+    "quotientCompressionRatio": 1,
+    "totalTransitions": 56,
+    "maxDepthReached": 5,
+    "budgetExhausted": false
+  },
+  "earl:Assertor": {
+    "@id": "#a11y-bbc-assertor",
+    "@type": [
+      "earl:Assertor",
+      "earl:Software"
+    ],
+    "doap:name": "A11y-BBC Deterministic Bounded Model Checker",
+    "doap:release": {
+      "@type": "doap:Version",
+      "doap:revision": "0.1.0-week1"
+    },
+    "dct:description": "Bounded symbolic keyboard/ARIA state-space verifier using Effective Focus, 4-class Collection Quotienting, 9-point CDP DOM.getNodeForLocation occlusion checks, Safety-LTL_f progression, and Tarjan SCC trap detection."
+  },
+  "earl:TestSubject": {
+    "@id": "#test-subject",
+    "@type": "earl:TestSubject",
+    "dct:identifier": "toolbar-trap-broken",
+    "dct:source": "http://127.0.0.1:60474/toolbar-trap-broken.html",
+    "dct:date": "2026-12-30T13:34:00.832Z"
+  },
+  "assertions": [
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:no-keyboard-trap",
+        "dct:identifier": "WCAG-2.1.2",
+        "dct:title": "No Keyboard Trap (WCAG 2.1.2 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#no-keyboard-trap"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:failed",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "WCAG 2.1.2 Keyboard Trap: focus entered non-modal SCC (4 states inside #format-toolbar) with zero structural exits under Tab, Shift+Tab, or Escape while 2 other tabbable page controls exist.",
+        "a11ybbc:violationCode": "WCAG_2_1_2_KEYBOARD_TRAP",
+        "a11ybbc:replayVerified": true,
+        "a11ybbc:witnessTrace": [
+          "Tab",
+          "Tab"
+        ],
+        "a11ybbc:cdpEvidence": {
+          "sccStateIds": [
+            "S_6bf4866c8b",
+            "S_44dba909da",
+            "S_5120ce82ec",
+            "S_663e8796ea"
+          ],
+          "widgetContainerSelector": "#format-toolbar",
+          "widgetContainerRole": "toolbar",
+          "trappedSelectors": [
+            "#tb-align",
+            "#tb-underline",
+            "#tb-italic",
+            "#tb-bold"
+          ],
+          "outsideTabbableCount": 2,
+          "structuralExitKeysChecked": [
+            "Tab",
+            "Shift+Tab",
+            "Escape"
+          ]
+        }
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:focus-order",
+        "dct:identifier": "WCAG-2.4.3",
+        "dct:title": "Focus Order (Modal Containment & Focus Return) (WCAG 2.4.3 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#focus-order"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:passed",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "No violation observed within bounded symbolic exploration (exploredStates=7/64, maxDepth=5/12, transitions=56/250)."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:name-role-value",
+        "dct:identifier": "WCAG-4.1.2",
+        "dct:title": "Name, Role, Value (ActiveDescendant AXTree Integrity) (WCAG 4.1.2 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#name-role-value"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:passed",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "No violation observed within bounded symbolic exploration (exploredStates=7/64, maxDepth=5/12, transitions=56/250)."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:focus-not-obscured-minimum",
+        "dct:identifier": "WCAG-2.4.11",
+        "dct:title": "Focus Not Obscured (Minimum) (WCAG 2.4.11 Level AA)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:passed",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "No violation observed within bounded symbolic exploration (exploredStates=7/64, maxDepth=5/12, transitions=56/250)."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:non-text-content",
+        "dct:identifier": "WCAG-1.1.1",
+        "dct:title": "Non-text Content (Alt-text semantic quality) (WCAG 1.1.1 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#non-text-content"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:cantTell",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "Evaluating whether text alternatives faithfully convey equivalent purpose and meaning requires human judgment and cannot be certified automatically."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:headings-and-labels",
+        "dct:identifier": "WCAG-2.4.6",
+        "dct:title": "Headings and Labels (Semantic clarity & descriptiveness) (WCAG 2.4.6 Level AA)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#headings-and-labels"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:cantTell",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "Judging whether headings and labels clearly describe their topic or purpose in domain context requires human evaluation."
+      }
+    },
+    {
+      "@type": "earl:Assertion",
+      "earl:assertedBy": "#a11y-bbc-assertor",
+      "earl:subject": "#test-subject",
+      "earl:test": {
+        "@id": "wcag:labels-or-instructions",
+        "dct:identifier": "WCAG-3.3.2",
+        "dct:title": "Labels or Instructions (Comprehension adequacy) (WCAG 3.3.2 Level A)",
+        "dct:source": "https://www.w3.org/TR/WCAG22/#labels-or-instructions"
+      },
+      "earl:mode": "earl:automatic",
+      "earl:result": {
+        "@type": "earl:TestResult",
+        "earl:outcome": "earl:cantTell",
+        "dct:date": "2026-12-30T13:34:00.832Z",
+        "dct:description": "Determining whether user instructions are clear and sufficient for real users requires human/AT evaluation."
+      }
+    }
+  ]
+}
